@@ -14,27 +14,23 @@ const projects = [
     col1Images: ['/projects/lifeos1.jpg', '/projects/lifeos2.jpg'],
     col2Image: '/projects/lifeos3.jpg',
   },
-  {
-    number: '02',
-    category: 'NLP • AI Career Platform',
-    name: 'Career Copilot',
-    description:
-      'AI-driven career mentorship application utilizing natural language processing and TF-IDF vectorization to analyze resumes, benchmark skills, and match optimal job roles.',
-    tags: ['Python', 'Streamlit', 'NLP', 'Machine Learning', 'TF-IDF'],
-    repoUrl: 'https://github.com/ManmohanBora/Career-Copilot',
-    col1Images: ['/projects/career1.jpg', '/projects/career2.jpg'],
-    col2Image: '/projects/career3.jpg',
+  { number: '02',
+    category: 'Machine Learning + Streamlit',
+    name: 'Diabetes Prediction System',
+    description: 'An end-to-end machine learning pipeline comparing classifiers and providing an interactive interface for diabetes prediction.',
+    tags: ['Python', 'Scikit-learn', 'Pandas', 'Streamlit'],
+    repoUrl: 'https://github.com/ManmohanBora/Diabetes-Prediction',
+    col1Images: [],
+    col2Image: '/projects/diabetes-preview.png',
   },
-  {
-    number: '03',
-    category: 'Cybersecurity • Machine Learning',
-    name: 'Phishing Threat Detector',
-    description:
-      'High-precision email security classification system leveraging supervised machine learning models to detect malicious phishing attempts and protect digital infrastructure.',
-    tags: ['Python', 'Scikit-Learn', 'Cybersecurity', 'NLP', 'Supervised Learning'],
-    repoUrl: 'https://github.com/ManmohanBora/Phishing-Email',
-    col1Images: ['/projects/slingshot1.jpg', '/projects/slingshot2.jpg'],
-    col2Image: '/projects/slingshot3.jpg',
+  { number: '03',
+    category: 'Business Intelligence + Analytics',
+    name: 'Sales Data Analysis',
+    description: 'A Power BI dashboard exploring sales performance, customer segments and product trends with interactive visualisations.',
+    tags: ['Power BI', 'DAX', 'Power Query', 'Excel'],
+    repoUrl: 'https://github.com/ManmohanBora/Sales-Data-Analysis',
+    col1Images: [],
+    col2Image: '/projects/sales-preview.png',
   },
 ]
 
@@ -103,38 +99,41 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
         {/* Image grid */}
         <div className="flex gap-3 sm:gap-4 md:gap-6 flex-1 min-h-0">
           {/* Left column - 40% - 2 stacked images */}
-          <div className="w-[40%] flex flex-col gap-3 sm:gap-4 md:gap-6">
-            <div
-              className="rounded-[40px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden flex-shrink-0 relative group"
-              style={{ height: 'clamp(130px, 16vw, 230px)' }}
-            >
-              <img
-                src={project.col1Images[0]}
-                alt={`${project.name} preview 1`}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
-              />
+          {project.col1Images.length > 0 && (
+            <div className="w-[40%] flex flex-col gap-3 sm:gap-4 md:gap-6">
+              <div
+                className="rounded-[40px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden flex-shrink-0 relative group"
+                style={{ height: 'clamp(130px, 16vw, 230px)' }}
+              >
+                <img
+                  src={project.col1Images[0]}
+                  alt={`${project.name} preview 1`}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+              <div
+                className="rounded-[40px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden flex-1 relative group"
+                style={{ height: 'clamp(160px, 22vw, 340px)' }}
+              >
+                <img
+                  src={project.col1Images[1]}
+                  alt={`${project.name} preview 2`}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
             </div>
-            <div
-              className="rounded-[40px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden flex-1 relative group"
-              style={{ height: 'clamp(160px, 22vw, 340px)' }}
-            >
-              <img
-                src={project.col1Images[1]}
-                alt={`${project.name} preview 2`}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
-              />
-            </div>
-          </div>
+          )}
 
           {/* Right column - 60% - 1 tall image */}
-          <div className="w-[60%] rounded-[40px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden relative group">
+          <div className="w-[60%] rounded-[40px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden relative group" style={{ width: project.col1Images.length ? '60%' : '100%' }}>
             <img
               src={project.col2Image}
               alt={`${project.name} preview 3`}
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
+              style={{ objectFit: project.col1Images.length ? 'cover' : 'contain' }}
             />
           </div>
         </div>
